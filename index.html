@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bình Mỹ Secure Portal</title>
+  <meta name="description" content="Cổng truy cập nội bộ Hệ thống Dưỡng lão Bình Mỹ" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="bg-orb orb-one"></div>
+  <div class="bg-orb orb-two"></div>
+
+  <main id="loginView" class="auth-shell">
+    <section class="brand-panel">
+      <div class="brand-card glass">
+        <img src="./assets/logo.jpg" alt="Hệ thống Dưỡng lão Bình Mỹ" class="brand-logo" />
+        <div class="brand-copy">
+          <p class="eyebrow">Internal Secure Portal</p>
+          <h1>Hệ thống hạ tầng Bình Mỹ</h1>
+          <p>Cổng điều hướng bảo mật cho n8n Automation và OpenClaw AI trên hạ tầng Tino.</p>
+        </div>
+        <div class="security-pills">
+          <span>3 lớp đăng nhập</span>
+          <span>JWT Session</span>
+          <span>Auto logout</span>
+          <span>Audit Log</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="login-panel glass">
+      <div class="login-header">
+        <div>
+          <p class="eyebrow">Authorized Access Only</p>
+          <h2>Đăng nhập hệ thống</h2>
+        </div>
+        <div class="lock-badge">🔐</div>
+      </div>
+
+      <form id="loginForm" autocomplete="off">
+        <label>
+          <span>Tên đăng nhập</span>
+          <input id="username" name="username" type="text" placeholder="Nhập username" required />
+        </label>
+        <label>
+          <span>Mật khẩu</span>
+          <input id="password" name="password" type="password" placeholder="Nhập password" required />
+        </label>
+        <label>
+          <span>Mã bảo mật</span>
+          <input id="securityCode" name="securityCode" type="password" placeholder="Nhập security code" required />
+        </label>
+        <button id="loginBtn" type="submit">Đăng nhập an toàn</button>
+        <p id="loginMessage" class="message"></p>
+      </form>
+
+      <div class="login-note">
+        <strong>Lưu ý:</strong> Portal này không nhúng iframe. Sau khi xác thực sẽ mở n8n/OpenClaw bằng tab mới để tránh lỗi “từ chối kết nối”.
+      </div>
+    </section>
+  </main>
+
+  <main id="dashboardView" class="dashboard hidden">
+    <header class="topbar glass">
+      <div class="topbar-left">
+        <img src="./assets/logo.jpg" alt="Bình Mỹ" class="mini-logo" />
+        <div>
+          <h1>Hạ tầng vận hành Bình Mỹ</h1>
+          <p>n8n Automation · OpenClaw AI · Secure Portal</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <div class="session-chip" id="sessionStatus">Session active</div>
+        <button class="ghost" id="exportLogBtn">Xuất Audit Log</button>
+        <button class="danger" id="logoutBtn">Đăng xuất</button>
+      </div>
+    </header>
+
+    <section class="stats-grid">
+      <article class="stat glass">
+        <span>Người dùng</span>
+        <strong id="userLabel">admin</strong>
+      </article>
+      <article class="stat glass">
+        <span>Thời hạn session</span>
+        <strong id="expiryLabel">30 phút</strong>
+      </article>
+      <article class="stat glass">
+        <span>Không hoạt động</span>
+        <strong id="idleLabel">0 phút</strong>
+      </article>
+      <article class="stat glass">
+        <span>Trạng thái bảo mật</span>
+        <strong>An toàn</strong>
+      </article>
+    </section>
+
+    <section class="app-grid">
+      <article class="app-card glass featured">
+        <div class="app-icon">⚙️</div>
+        <div>
+          <p class="eyebrow">Automation</p>
+          <h2>n8n Workflow</h2>
+          <p>Quản lý workflow automation, pipeline dữ liệu, báo cáo bếp và tác vụ vận hành.</p>
+        </div>
+        <button data-open="n8n" class="primary">Mở n8n</button>
+      </article>
+
+      <article class="app-card glass">
+        <div class="app-icon">🤖</div>
+        <div>
+          <p class="eyebrow">AI Assistant</p>
+          <h2>OpenClaw AI</h2>
+          <p>Trợ lý AI nội bộ phục vụ tra cứu, điều phối và hỗ trợ vận hành hệ thống.</p>
+        </div>
+        <button data-open="openclaw" class="primary">Mở OpenClaw</button>
+      </article>
+    </section>
+
+    <section class="audit glass">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Security Event</p>
+          <h2>Nhật ký đăng nhập gần nhất</h2>
+        </div>
+        <button class="ghost" id="clearLogBtn">Xóa log cục bộ</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Thời gian</th>
+              <th>Sự kiện</th>
+              <th>Tài khoản</th>
+              <th>Thiết bị</th>
+            </tr>
+          </thead>
+          <tbody id="auditTable"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
